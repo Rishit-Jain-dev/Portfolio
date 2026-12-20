@@ -4,8 +4,8 @@ const loadingCanvas = document.getElementById("loading-shader");
 const loadingScreen = document.getElementById("loading-screen");
 const loadingText = loadingScreen.querySelector(".loading-text");
 
-const MIN_GYRO_TIME = 2000;   // how long the gyroscope stays up (ms)
-const GIVE_UP_AFTER = 12000;  // never stay stuck longer than this (ms)
+const MIN_GYRO_TIME = 2000;
+const GIVE_UP_AFTER = 12000;
 
 const loadingFrames = ["...", "..", ".", "..", "..."];
 let loadingFrame = 0;
@@ -27,7 +27,6 @@ function finish(useFallback) {
   loadingScreen.setAttribute("aria-hidden", "true");
 }
 
-// safety net: never leave the visitor on a blank screen
 setTimeout(() => {
   if (!finished) {
     console.warn("[404] timed out, showing plain fallback");
@@ -41,7 +40,6 @@ async function initializeShader() {
       "https://cdn.jsdelivr.net/npm/shaders@5/dist/js/bundle.js"
     );
 
-    // 1. Loading gyroscope (same as the home page)
     const gyroReady = await createShader(loadingCanvas, {
       components: [
         { type: "SolidColor", props: { color: "#000000" } },
