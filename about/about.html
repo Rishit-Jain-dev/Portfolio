@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-no-blob>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>about</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="about.css" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/shaders@5/dist/js/bundle.js" />
+  </head>
+  <body>
+    <main class="about-page">
+      <canvas id="shader" aria-hidden="true"></canvas>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../">home</a>
+        <a href="../projects">projects</a>
+        <a href="./">about</a>
+        <a href="../contact">contact</a>
+      </nav>
+
+      <div class="about-content">
+        <h1 class="head">about me</h1>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="about" data-scroll-text>
+              hey! im rishit, age <span data-age>13</span>.
+            </p>
+            <p class="about" data-scroll-text>
+              i like tinkering with hardware and software in my free time! i love
+              building cool little things, ive made macropads, alarm clocks, mini
+              consoles!
+            </p>
+            <p class="about" data-scroll-text>
+              when i was 13, i joined hack club. they gave me the resources to
+              freely make projects, funded parts for hardware projects like 3D
+              printers!
+            </p>
+            <p class="about" data-scroll-text>
+              i'm learning advanced pcb design, asic, and how transformers work, i hope to make my own transformer in 2027
+            </p>
+          </div>
+          <img
+            class="image-placeholder"
+            src="/assets/me.png"
+            alt="me!"
+          />
+        </div>
+      </div>
+
+      <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+        <div class="gyroscope" aria-hidden="true">
+          <canvas id="loading-shader" class="loading-shader"></canvas>
+        </div>
+        <span class="loading-text">loading...</span>
+      </div>
+    </main>
+
+    <script type="module" src="../script.js"></script>
+    <script src="about.js"></script>
+  </body>
+</html>

@@ -102,32 +102,38 @@ async function initializeShader() {
     loadingScreen.classList.add("is-ready");
     const gyroShownAt = performance.now();
 
+    const backgroundComponents = [
+      { type: "SolidColor", props: { color: "#141414" } },
+      { type: "FlowingGradient", props: { colorD: "#c9552a", opacity: 0 } },
+      {
+        type: "Engraving",
+        props: { contrast: 1.14, opacity: 0.1, relief: 1.6, waviness: 0.99 },
+      },
+    ];
+
+    if (!document.documentElement.hasAttribute("data-no-blob")) {
+      backgroundComponents.push({
+        type: "Blob",
+        props: {
+          center: { x: 0.54, y: 1 },
+          seed: 21,
+          softness: 1,
+          speed: 1.2,
+          stops: [
+            { color: "#ff6b35", position: 0 },
+            { color: "#e91e63", position: 1 },
+          ],
+        },
+      });
+    }
+
+    backgroundComponents.push({
+      type: "CursorRipples",
+      props: { edges: "transparent", intensity: 0.4 },
+    });
+
     await createShader(canvas, {
-      components: [
-        { type: "SolidColor", props: { color: "#141414" } },
-        { type: "FlowingGradient", props: { colorD: "#c9552a", opacity: 0 } },
-        {
-          type: "Engraving",
-          props: { contrast: 1.14, opacity: 0.1, relief: 1.6, waviness: 0.99 },
-        },
-        {
-          type: "Blob",
-          props: {
-            center: { x: 0.54, y: 1 },
-            seed: 21,
-            softness: 1,
-            speed: 1.2,
-            stops: [
-              { color: "#ff6b35", position: 0 },
-              { color: "#e91e63", position: 1 },
-            ],
-          },
-        },
-        {
-          type: "CursorRipples",
-          props: { edges: "transparent", intensity: 0.4 },
-        },
-      ],
+      components: backgroundComponents,
     });
 
     if (gyroReady) {
