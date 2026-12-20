@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #141414;
+}
+
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  min-height: 100vh;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse 34% 48% at 51% 79%,
+      rgba(255, 107, 53, 0.98) 0%,
+      rgba(244, 74, 66, 0.92) 17%,
+      rgba(218, 47, 76, 0.82) 36%,
+      rgba(145, 39, 67, 0.58) 56%,
+      rgba(59, 31, 48, 0.24) 72%,
+      transparent 82%
+    ),
+    #141414;
+}
+
+#shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: screen;
+  background:
+    repeating-radial-gradient(
+      ellipse at 54% 82%,
+      transparent 0,
+      transparent 7px,
+      rgba(255, 255, 255, 0.055) 8px,
+      transparent 9px,
+      transparent 14px
+    );
+}
+
+.name,
+.tagline {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  color: #edd8d8;
+  font-family: Arial, Helvetica, sans-serif;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.name {
+  top: 3.2%;
+  right: 5.2%;
+  font-size: clamp(76px, 9.2vw, 176px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+.tagline {
+  top: 19%;
+  right: 5.1%;
+  font-size: clamp(15px, 1.55vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.nav {
+  position: fixed;
+  top: 50%;
+  left: clamp(72px, 7.5vw, 96px);
+  z-index: 3;
+  width: 150px;
+  height: 150px;
+  transform: translateY(-50%);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 1.15vw, 22px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.nav a {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  color: #edd8d8;
+  text-decoration: none;
+  transform: translate3d(0, var(--stack-y), 0) scale(1);
+  transform-origin: left center;
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    font-weight 0.2s ease;
+  will-change: transform;
+}
+
+.nav a:nth-child(1) {
+  --stack-y: -39px;
+}
+
+.nav a:nth-child(2) {
+  --stack-y: -13px;
+}
+
+.nav a:nth-child(3) {
+  --stack-y: 13px;
+}
+
+.nav a:nth-child(4) {
+  --stack-y: 39px;
+}
+
+.nav a.is-active {
+  transform: translate3d(12px, var(--stack-y), 0) scale(1.32);
+  font-weight: 700;
+}
+
+.nav a.sibling-close {
+  transform: translate3d(7px, calc(var(--stack-y) + var(--arc-y, 0px)), 0) scale(1.12);
+}
+
+.nav a.sibling-far {
+  transform: translate3d(3px, calc(var(--stack-y) + var(--arc-y, 0px)), 0) scale(1.05);
+}
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: #141414;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gyroscope {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.6s ease, transform 0.8s ease;
+  mix-blend-mode: screen;
+}
+
+.loading-shader {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-label {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 28px;
+  font-size: 13px;
+  color: #8a8a8a;
+  user-select: none;
+}
+
+.loading-text {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 28px;
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #edd8d8;
+  user-select: none;
+}
+
+.loading-label,
+.loading-text {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.loading-screen.is-ready::before,
+.loading-screen.is-ready .gyroscope,
+.loading-screen.is-ready .loading-label,
+.loading-screen.is-ready .loading-text {
+  opacity: 1;
+}
+
+.loading-screen.is-ready .gyroscope {
+  transform: scale(1);
+}
+
+.loading-screen.is-error .loading-text {
+  color: #ff6b35;
+}
+
+@media (max-width: 700px) {
+  .name {
+    top: 5%;
+    right: 5%;
+    font-size: 13vw;
+  }
+
+  .tagline {
+    top: 12.5%;
+    right: 5.5%;
+    font-size: 3.4vw;
+  }
+}

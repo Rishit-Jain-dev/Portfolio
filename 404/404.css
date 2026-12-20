@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.lost {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  min-height: 100vh;
+  isolation: isolate;
+  background: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.lost-tagline {
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #edd8d8;
+  font-size: clamp(14px, 1.3vw, 22px);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+
+.lost-title {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: #edd8d8;
+  font-size: clamp(120px, 34vh, 420px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  opacity: 0;
+  user-select: none;
+}
+
+.lost.is-fallback .lost-title {
+  opacity: 1;
+}
+
+.lost-home {
+  position: absolute;
+  z-index: 2;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #edd8d8;
+  font-size: clamp(13px, 1.1vw, 18px);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(237, 216, 216, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.lost-home:hover,
+.lost-home:focus-visible {
+  border-color: #edd8d8;
+  outline: none;
+}
+
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: #141414;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gyroscope {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.6s ease, transform 0.8s ease;
+  mix-blend-mode: screen;
+}
+
+.loading-shader {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-label {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: 28px;
+  font-size: 13px;
+  color: #8a8a8a;
+  user-select: none;
+}
+
+.loading-text {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 28px;
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff;
+  user-select: none;
+}
+
+.loading-label,
+.loading-text {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.loading-screen.is-ready::before,
+.loading-screen.is-ready .gyroscope,
+.loading-screen.is-ready .loading-label,
+.loading-screen.is-ready .loading-text {
+  opacity: 1;
+}
+
+.loading-screen.is-ready .gyroscope {
+  transform: scale(1);
+}
+
+.loading-screen.is-error .loading-text {
+  color: #ff6b35;
+}

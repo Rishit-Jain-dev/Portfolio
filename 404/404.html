@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404</title>
+    <link rel="stylesheet" href="404.css" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/shaders@5/dist/js/bundle.js" />
+  </head>
+  <body>
+    <main class="lost" aria-labelledby="lost-title">
+      <canvas id="shader" aria-hidden="true"></canvas>
+
+      <p class="lost-tagline">you might be lost :(</p>
+      <h1 class="lost-title" id="lost-title">404</h1>
+      <a class="lost-home" href="/index/index.html">take me home</a>
+
+      <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+        <div class="gyroscope" aria-hidden="true">
+          <canvas id="loading-shader" class="loading-shader"></canvas>
+        </div>
+        <span class="loading-text">loading...</span>
+      </div>
+    </main>
+
+    <script type="module" src="404.js"></script>
+  </body>
+</html>

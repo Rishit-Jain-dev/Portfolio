@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rishit Jain</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/shaders@5/dist/js/bundle.js" />
+  </head>
+  <body>
+    <main class="hero" aria-label="Rishit Jain portfolio">
+      <canvas id="shader" aria-hidden="true"></canvas>
+      <h1 class="name">rishit jain</h1>
+      <p class="tagline">i make cool stuff :)</p>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="">home</a>
+        <a href="">projects</a>
+        <a href="">about</a>
+        <a href="">contact</a>
+      </nav>
+
+      <section class="navbar">
+        <a class="link"><p class="link-text">home</p></a>
+        <a class="link"><p class="link-text">about</p></a>
+        <a class="link"><p class="link-text">past work</p></a>
+        <a class="link"><p class="link-text">contact</p></a>
+      </section>
+
+      <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+        <div class="gyroscope" aria-hidden="true">
+          <canvas id="loading-shader" class="loading-shader"></canvas>
+        </div>
+        <span class="loading-text">loading...</span>
+      </div>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
