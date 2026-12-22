@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-no-blob>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>projects</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="projects.css" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/shaders@5/dist/js/bundle.js" />
+  </head>
+  <body>
+    <main class="about-page">
+      <canvas id="shader" aria-hidden="true"></canvas>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../">home</a>
+        <a href="projects.html">projects</a>
+        <a href="../about/about.html">about</a>
+        <a href="../contact/contact.html">contact</a>
+      </nav>
+
+      <div class="about-content">
+
+        <h1 class="head">projects</h1>
+
+        <article class="project-card">
+          <div class="project-image" aria-hidden="true">
+            <img src="assets/iris.png" alt="" />
+          </div>
+          <div class="project-copy">
+            <h2>iris</h2>
+            <p class="project-description">
+              integrated cli ai agent in windows powershell
+            </p>
+            <ul class="project-tags" aria-label="Project technologies">
+              <li>software</li>
+              <li>cli</li>
+            </ul>
+            <a
+              class="project-link"
+              href="https://github.com/Rishit-Jain-dev/iris"
+            >
+              view project →
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+        <div class="gyroscope" aria-hidden="true">
+          <canvas id="loading-shader" class="loading-shader"></canvas>
+        </div>
+        <span class="loading-text">loading...</span>
+      </div>
+    </main>
+
+    <script type="module" src="../script.js"></script>
+  </body>
+</html>
