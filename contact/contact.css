@@ -45,17 +45,6 @@ body {
   z-index: 0;
 }
 
-.ribbon-shader {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(76vw, 900px);
-  height: min(58vw, 660px);
-  transform: translateX(-50%);
-  z-index: 1;
-  pointer-events: none;
-}
-
 .about-page::after {
   content: "";
   position: fixed;
@@ -92,11 +81,63 @@ body {
   white-space: nowrap;
 }
 
+.contact-intro {
+  max-width: 760px;
+}
+
+.contact-eyebrow {
+  margin: 0 0 12px;
+  color: #8a8a8a;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-message {
+  max-width: 680px;
+  margin: 0;
+  color: #d6c4c4;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
+.contact-note {
+  margin: 24px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid rgba(237, 216, 216, 0.32);
+  color: #8a8a8a;
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.45;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);
+  gap: clamp(44px, 7vw, 96px);
+  align-items: start;
+  margin-top: clamp(38px, 6vh, 72px);
+}
+
+.contact-methods {
+  padding-top: 22px;
+  border-top: 1px solid rgba(237, 216, 216, 0.16);
+}
+
+.contact-methods-label {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: clamp(14px, 1vw, 18px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
 .contact-links {
   display: flex;
   flex-direction: column;
   width: min(100%, 760px);
-  margin: clamp(38px, 6vh, 72px) 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -247,12 +288,9 @@ body {
     font-size: clamp(64px, 18vw, 140px);
   }
 
-  .ribbon-shader {
-    width: 120%;
-    height: 360px;
-  }
-
-  .contact-links {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
     margin-top: 38px;
   }
 
