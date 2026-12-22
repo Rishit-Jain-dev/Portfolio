@@ -94,6 +94,10 @@ body {
   background: rgba(20, 20, 20, 0.72);
 }
 
+.project-card + .project-card {
+  margin-top: clamp(16px, 2vh, 28px);
+}
+
 .project-image {
   display: grid;
   place-items: center;
@@ -266,6 +270,10 @@ body {
   .project-card {
     grid-template-columns: 1fr;
     margin-top: 38px;
+  }
+
+  .project-card + .project-card {
+    margin-top: 18px;
   }
 
   .project-image {
