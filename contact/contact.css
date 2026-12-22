@@ -115,18 +115,6 @@ body {
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.contact-links a:hover,
-.contact-links a:focus-visible {
-  color: #ffffff;
-  padding-left: 18px;
-  transform: scale(1.04);
-}
-
-.contact-links a:focus-visible {
-  outline: 1px solid rgba(237, 216, 216, 0.55);
-  outline-offset: 5px;
-}
-
 .contact-links svg {
   width: clamp(28px, 2.5vw, 38px);
   height: clamp(28px, 2.5vw, 38px);
